@@ -1,0 +1,122 @@
+Microsoft Windows [Version 10.0.26100.7171]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\EF>"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p
+Enter password: *******
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 23
+Server version: 8.4.6 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> USE bibliotheque;
+Database changed
+mysql> SELECT * FROM auteur;
+Empty set (0.00 sec)
+
+mysql> SELECT id, nom FROM abonne;
+Empty set (0.00 sec)
+
+mysql> SELECT titre, disponible
+    -> FROM ouvrage
+    -> WHERE disponible = TRUE;
+Empty set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM emprunt
+    -> WHERE date_debut > '2025-06-01';
+Empty set (0.00 sec)
+
+mysql> SELECT titre
+    -> FROM ouvrage
+    -> WHERE disponible = FALSE
+    ->   AND auteur_id = 3;
+Empty set (0.00 sec)
+
+mysql> SELECT nom
+    -> FROM abonne
+    -> WHERE email LIKE '%@gmail.com'
+    ->    OR email LIKE '%@yahoo.fr';
+Empty set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM abonne
+    -> WHERE NOT (email LIKE '%@example.com');
+Empty set (0.00 sec)
+
+mysql> SELECT nom
+    -> FROM auteur
+    -> WHERE nom LIKE 'M%';       -- commence par M
+Empty set (0.00 sec)
+
+mysql> SELECT email
+    -> FROM abonne
+    -> WHERE email LIKE '%@%';    -- contient @
+Empty set (0.00 sec)
+
+mysql> SELECT nom
+    -> FROM abonne
+    -> WHERE id IN (1, 3, 5);
+Empty set (0.01 sec)
+
+mysql> SELECT *
+    -> FROM emprunt
+    -> WHERE date_debut BETWEEN '2025-05-01' AND '2025-05-31';
+Empty set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM emprunt
+    -> WHERE date_fin IS NULL;
+Empty set (0.01 sec)
+
+mysql> SELECT *
+    -> FROM emprunt
+    -> WHERE date_fin IS NOT NULL;
+Empty set (0.00 sec)
+
+mysql> SELECT titre, disponible
+    -> FROM ouvrage
+    -> ORDER BY titre ASC;
+Empty set (0.01 sec)
+
+mysql> SELECT *
+    -> FROM abonne
+    -> ORDER BY id
+    -> LIMIT 10;
+Empty set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM abonne
+    -> ORDER BY id
+    -> LIMIT 5 OFFSET 5;
+Empty set (0.00 sec)
+
+mysql> SELECT * FROM ouvrage
+    -> ORDER BY id DESC
+    -> LIMIT 3;
+Empty set (0.00 sec)
+
+mysql> SELECT * FROM auteur
+    -> WHERE LENGTH(nom) >= 5;
+Empty set (0.01 sec)
+
+mysql> SELECT * FROM abonne
+    -> WHERE email NOT LIKE '%@example.com';
+Empty set (0.00 sec)
+
+mysql> SELECT * FROM emprunt
+    -> WHERE DATEDIFF(date_fin, date_debut) > 30;
+Empty set (0.01 sec)
+
+mysql> SELECT * FROM abonne
+    -> WHERE email LIKE '%@gmail.com'
+    -> ORDER BY nom ASC;
+Empty set (0.00 sec)
+
+mysql>
